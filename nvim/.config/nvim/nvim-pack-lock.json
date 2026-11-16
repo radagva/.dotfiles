@@ -8,6 +8,10 @@
       "rev": "086a40dc7ed8242c03be9f47fbcee68699cc2395",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "dark-2026": {
+      "rev": "ea0b1fd2751560f587aa3c070e30b7fdf1b89d27",
+      "src": "https://github.com/dark-2026-theme/nvim"
+    },
     "fidget.nvim": {
       "rev": "9e0201673e08e997e7cf52afca5565c70bd117f3",
       "src": "https://github.com/j-hui/fidget.nvim"
@@ -27,14 +31,6 @@
     "grug-far.nvim": {
       "rev": "c995bbacf8229dc096ec1c3d60f8531059c86c1b",
       "src": "https://github.com/MagicDuck/grug-far.nvim"
-    },
-    "lua-mimetypes": {
-      "rev": "7c899be0c402067d11e50d802f0135ba64eccb51",
-      "src": "https://github.com/lunarmodules/lua-mimetypes"
-    },
-    "luarocks": {
-      "rev": "6663abaa8c6b8037f6046b2e2b40f24aea1f804e",
-      "src": "https://github.com/camspiers/luarocks"
     },
     "mason.nvim": {
       "rev": "44d1e90e1f66e077268191e3ee9d2ac97cc18e65",
@@ -68,6 +64,10 @@
       "rev": "d9d82d56411bb595e25a81ab40c8adf31447b298",
       "src": "https://github.com/mochalate-theme/nvim"
     },
+    "nui.nvim": {
+      "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
+      "src": "https://github.com/MunifTanjim/nui.nvim"
+    },
     "nvim-colorizer.lua": {
       "rev": "c8c2c19436d33165ec34fa90c975bc0a739fe3fb",
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
@@ -84,6 +84,10 @@
       "rev": "ba5c838e731003abefb8bc1c403c59aa5b3aa194",
       "src": "https://github.com/igorlfs/nvim-dap-view",
       "version": "1.0.0 - 2.0.0"
+    },
+    "nvim-dbee": {
+      "rev": "dda517694889a5d238d7aa407403984da9f80cc0",
+      "src": "https://github.com/kndndrj/nvim-dbee"
     },
     "nvim-lspconfig": {
       "rev": "16812abf0e8d8175155f26143a8504e8253e92b0",
@@ -157,17 +161,13 @@
       "rev": "5c51cfcf8d87280d6414e03cd6b253eb70ecb800",
       "src": "https://github.com/tpope/vim-dotenv"
     },
+    "vim-fugitive": {
+      "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+      "src": "https://github.com/tpope/vim-fugitive"
+    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
-    },
-    "xml2lua": {
-      "rev": "b0d2b0b156b4e66078da2dc4b31d978daa69b3ef",
-      "src": "https://github.com/manoelcampos/xml2lua"
-    },
-    "xml2lua.nvim": {
-      "rev": "c5fa33ad038958e9592df06e8ca6a88f4e7543aa",
-      "src": "https://github.com/a-usr/xml2lua.nvim"
     }
   }
 }

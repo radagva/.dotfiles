@@ -20,7 +20,7 @@ fi
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/radagv/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME="robbyrussell"
 
@@ -135,8 +135,11 @@ export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/emulator
 
+# Go
+export PATH=$PATH:$(go env GOPATH)/bin
+
 # pnpm
-export PNPM_HOME="/Users/radagv/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
@@ -144,8 +147,8 @@ esac
 # pnpm end
 
 # fnm
-export PATH="/Users/radagv/Library/Application Support/fnm:$PATH"
-eval "$(fnm env --use-on-cd --version-file-strategy=recursive --install-if-missing)"
+export PATH="$HOME/Library/Application Support/fnm:$PATH"
+eval "$(fnm env --use-on-cd --version-file-strategy=recursive)"
 
 export PATH="/opt/homebrew/opt/ruby@3.1/bin:$PATH"
 export PATH="/opt/homebrew/lib/ruby/gems/3.1.0/bin:$PATH"
@@ -169,7 +172,7 @@ eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
 # bun completions
-[ -s "/Users/radagv/.bun/_bun" ] && source "/Users/radagv/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -177,14 +180,14 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 eval "$(uv generate-shell-completion zsh)"
 
 # opencode
-export PATH=/Users/radagv/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # flutter
-export PATH="/Users/radagv/.config/sdk/flutter/bin:$PATH"
+export PATH="$HOME/.config/sdk/flutter/bin:$PATH"
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/radagv/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/radagv/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/radagv/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/radagv/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
