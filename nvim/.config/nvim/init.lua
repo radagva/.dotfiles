@@ -31,6 +31,7 @@ vim.pack.add({
 	github("nvim-flutter/flutter-tools.nvim"), -- language: enable flutter code/project actions
 	github("wasabeef/melos.nvim"), -- language: enable flutter package manager actions
 	github("lewis6991/gitsigns.nvim"), -- git: enable git signs in the gutter bar and git diagnostics
+  github("tpope/vim-fugitive"), -- git: git integration
 
 	github("mrjones2014/smart-splits.nvim"), -- utils: for easy integration with terminal/tmux splits + nvim splits
 	github("nvim-mini/mini.nvim"), -- utils: for enabling many mini utils

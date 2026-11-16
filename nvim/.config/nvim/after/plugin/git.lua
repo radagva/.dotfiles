@@ -41,11 +41,3 @@ gitsigns.setup({
 		vim.keymap.set("n", "<leader>ggd", gitsigns.diffthis, { desc = "Diff this" })
 	end,
 })
-
-function ShowLazyGit()
-	Snacks.lazygit.open()
-end
-
-vim.api.nvim_create_user_command("G", ShowLazyGit, { desc = "Show lazygit" })
-
--- vim.keymap.set("n", "<leader>G", Snacks.lazygit.open, { desc = "Open Lazygit", silent = true, noremap = true })
