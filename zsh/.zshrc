@@ -183,7 +183,7 @@ eval "$(uv generate-shell-completion zsh)"
 export PATH=$HOME/.opencode/bin:$PATH
 
 # flutter
-export PATH="$HOME/.config/sdk/flutter/bin:$PATH"
+export PATH="$HOME/SDK/flutter/bin:$PATH"
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # The next line updates PATH for the Google Cloud SDK.

@@ -14,5 +14,5 @@ require("showkeys").setup({
 	-- more opts
 })
 
--- vim.cmd.colorscheme("dark-2026")
-vim.cmd.colorscheme("mochalate")
+vim.cmd.colorscheme("dark-2026")
+-- vim.cmd.colorscheme("mochalate")

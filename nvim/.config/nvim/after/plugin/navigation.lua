@@ -1,7 +1,12 @@
 require("persisted").setup()
 
 local smartsplits = require("smart-splits")
-smartsplits.setup()
+smartsplits.setup({
+	-- Inside rgvaterm use its pane focus (lua/smart-splits/mux/rgvaterm.lua); elsewhere auto-detect.
+	multiplexer_integration = vim.env.RGVATERM_PANE and "rgvaterm" or nil,
+	-- At the outer edge, stop instead of wrapping (wrap would jump to the opposite rgvaterm pane).
+	at_edge = "stop",
+})
 
 vim.keymap.set("n", "<C-h>", smartsplits.move_cursor_left)
 vim.keymap.set("n", "<C-j>", smartsplits.move_cursor_down)
