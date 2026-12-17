@@ -1,17 +1,17 @@
--- smart-splits.nvim multiplexer backend for rgvaterm.
--- Enabled with `multiplexer_integration = "rgvaterm"` (see after/plugin/navigation.lua):
--- at the edge of nvim's splits, C-h/j/k/l move to the neighbouring rgvaterm pane.
+-- smart-splits.nvim multiplexer backend for thermic.
+-- Enabled with `multiplexer_integration = "thermic"` (see after/plugin/navigation.lua):
+-- at the edge of nvim's splits, C-h/j/k/l move to the neighbouring thermic pane.
 
 ---@type SmartSplitsMultiplexer
 local M = {} ---@diagnostic disable-line: missing-fields
 
-M.type = "rgvaterm" ---@diagnostic disable-line: assign-type-mismatch
+M.type = "thermic" ---@diagnostic disable-line: assign-type-mismatch
 
 local function bin()
-	return vim.env.RGVATERM_BIN or "rgvaterm"
+	return vim.env.THERMIC_BIN or vim.env.RGVATERM_BIN or "thermic"
 end
 
---- Runs `rgvaterm focus [dir]` for this pane; returns the focused pane id and zoom state.
+--- Runs `thermic focus [dir]` for this pane; returns the focused pane id and zoom state.
 ---@param dir string|nil
 ---@return string|nil, boolean
 local function focus(dir)
@@ -28,7 +28,7 @@ local function focus(dir)
 end
 
 function M.is_in_session()
-	return vim.env.RGVATERM_PANE ~= nil
+	return (vim.env.THERMIC_PANE or vim.env.RGVATERM_PANE) ~= nil
 end
 
 function M.current_pane_id()
@@ -50,7 +50,7 @@ function M.next_pane(direction)
 	return focus(direction) ~= nil
 end
 
--- Not supported by rgvaterm's CLI (yet): nvim falls back to its own behaviour.
+-- Not supported by thermic's CLI (yet): nvim falls back to its own behaviour.
 function M.resize_pane()
 	return false
 end

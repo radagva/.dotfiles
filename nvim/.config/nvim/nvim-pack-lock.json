@@ -4,6 +4,10 @@
       "rev": "8a2060dff4e68ac17f1c92aed526c76fb0c1ac2f",
       "src": "https://github.com/saghen/blink.cmp"
     },
+    "code-2026": {
+      "rev": "ea0b1fd2751560f587aa3c070e30b7fdf1b89d27",
+      "src": "https://github.com/dark-2026-theme/nvim"
+    },
     "conform.nvim": {
       "rev": "086a40dc7ed8242c03be9f47fbcee68699cc2395",
       "src": "https://github.com/stevearc/conform.nvim"
@@ -63,6 +67,10 @@
     "mochalate": {
       "rev": "d9d82d56411bb595e25a81ab40c8adf31447b298",
       "src": "https://github.com/mochalate-theme/nvim"
+    },
+    "nord.nvim": {
+      "rev": "80c1e5321505aeb22b7a9f23eb82f1e193c12470",
+      "src": "https://github.com/shaunsingh/nord.nvim"
     },
     "nui.nvim": {
       "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",

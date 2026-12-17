@@ -191,3 +191,13 @@ if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloa
 
 # The next line enables shell command completion for gcloud.
 if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/radagva/.local/bin:$PATH"
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/radagva/.dart-cli-completion/zsh-config.zsh ]] && . /Users/radagva/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+

@@ -11,7 +11,7 @@ end
 
 require("code-2026").setup({
 	transparent = true,
-	background = "sync",
+	background = "dark",
 	styles = {
 		comments = { italic = true },
 		keywords = { italic = true },
@@ -27,6 +27,7 @@ require("code-2026").setup({
 			StatusLine = { fg = colors.fg_dim },
 			BlinkCmpMenuBorder = { fg = colors.border_alt },
 			LspInlayHint = { fg = colors.fg_muted, bg = "none" },
+      ["@lsp.type.method.dart"] = { bold = true }
 		})
 	end,
 })

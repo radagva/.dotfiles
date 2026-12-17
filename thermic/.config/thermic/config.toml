@@ -1,0 +1,435 @@
+# thermic — ported from tmux/.config/tmux/tmux.conf (+ code-2026 theme, Ghostty look).
+# Reload with <prefix> r. Show every shortcut with <prefix> ?.
+
+theme = "dark-2026"             # built-in Nord (or Ghostty Nord)
+base_index = 1             # set -g base-index 1
+option_as_alt = "right"    # ghostty: macos-option-as-alt = right
+scrollback = 10000
+
+[window]
+title = "{session} - {window}"   # set -g set-titles-string "#S - #W"
+padding = 0.0                      # ghostty: window-padding-x/y = 0 (+ balance)
+background_opacity = 0.95        # ghostty: background-opacity = 0.97
+background_blur = 65             # ghostty: background-blur = 65
+titlebar = "transparent"         # ghostty default macos-titlebar-style: bg + blur shared with the title bar
+
+[font]
+size = 12.0
+# JetBrains Mono NL (brew install --cask font-jetbrains-mono), like Ghostty's font-family.
+# Icons fall back to Symbols Nerd Font Mono (brew install --cask font-symbols-only-nerd-font),
+# then to whatever macOS font covers the character.
+path ="~/Library/Fonts/JetBrainsMonoNL-Regular.ttf"
+bold_path = "~/Library/Fonts/JetBrainsMonoNL-Bold.ttf"
+italic_path = "~/Library/Fonts/JetBrainsMonoNL-Italic.ttf"
+line_height = 1.00
+
+# ---------------------------------------------------------------- keys
+[keys]
+prefix = "C-a"             # set -g prefix C-a  (C-a C-a sends C-a)
+repeat = ["m"]             # bind -r m resize-pane -Z
+repeat_time = 500
+
+[keys.bindings]
+"%" = "none"               # unbind %
+"\"" = "none"              # unbind '"'
+"|" = "split-right"        # split-window -h -c "#{pane_current_path}"
+"-" = "split-down"         # split-window -v -c "#{pane_current_path}"
+"c" = "new-window"         # new-window -c "#{pane_current_path}"
+"r" = "reload-config"      # source-file ~/.config/tmux/tmux.conf
+"m" = "zoom"               # resize-pane -Z
+"h" = "focus-left"         # select-pane -L (overrides the earlier resize binding, as in tmux)
+"j" = "focus-down"
+"k" = "focus-up"
+"l" = "focus-right"
+"H" = "move-pane-left"     # move-pane -h -b -f
+"J" = "move-pane-down"     # move-pane -v -f
+"K" = "move-pane-up"       # move-pane -v -b -f
+"L" = "move-pane-right"    # move-pane -h -f
+"t" = "popup:shell"        # display-popup ... "tmux new-session -A -s popup"
+"o" = "popup:opencode"     # display-popup -w 90% -h 90% -E "opencode"
+"C-c" = "popup:dotfiles"   # display-popup -d ~/.dotfiles -E "... nvim"
+"g" = "command:worktree"   # command-prompt "Worktree path:","Window name:" ...
+"?" = "list-keys"          # show all shortcuts (rebind freely)
+
+[keys.global]
+"S-Enter" = "send-keys:\\e[13;2u"   # bind -n S-Enter send-keys -H 1b 5b 31 33 3b 32 75
+# christoomey/vim-tmux-navigator: move between panes, or pass the key to vim/nvim/fzf.
+"C-h" = "navigate-left"
+"C-j" = "navigate-down"
+"C-k" = "navigate-up"
+"C-l" = "navigate-right"
+"C-\\" = "navigate-last"
+
+# ---------------------------------------------------------------- popups
+# Popups stay alive when toggled away (press the same key again to hide/show).
+[popups.shell]
+cwd = "pane"
+width = 80
+height = 50
+
+[popups.opencode]
+command = "opencode"
+cwd = "pane"
+width = 90
+height = 90
+
+[popups.dotfiles]
+command = "nvim"
+cwd = "~/.dotfiles"
+width = 80
+height = 80
+
+# ---------------------------------------------------------------- commands
+[commands.worktree]
+description = "git worktree add, then open it in a new window"
+prompts = ["Worktree path", "Window name"]
+run = 'git worktree add {1} && cd {1} && "${THERMIC_BIN:-$RGVATERM_BIN}" new-window --cwd "$PWD" --name {2}'
+
+# ---------------------------------------------------------------- status (Nord)
+[status]
+position = "top"                 # set -g status-position top
+window_list = "left"             # set -g status-justify left
+show_session = true              # session name left of the windows (styled via [colors] session_*)
+show_prefix = false              # no separate C-a badge; the session badge already highlights
+window_format = "{index} {name}"           # @code-2026-window-format "#I #W"
+window_current_format = "{index} {name}"   # @code-2026-window-current-format "#I #W"
+window_current_bold = true      # @code-2026-window-current-style "bg=default,fg=accent"
+window_name = "process"          # #W = current command (automatic-rename)
+separator = " "
+
+# @code-2026-status-right "cpu,ram,date_time" (drawn date, ram, cpu), status-interval 3
+[[status.right]]
+command = "date '+%b %d, %Y'"
+interval = 3
+fg = "#616e88"
+
+[[status.right]]
+command = "$HOME/.config/tmux/plugins/code-2026/tmux/scripts/ram_usage.sh"
+interval = 3
+fg = "#b48ead"
+
+[[status.right]]
+command = "$HOME/.config/tmux/plugins/tmux-cpu/scripts/cpu_percentage.sh"
+interval = 3
+fg = "#88c0d0"
+
+# Shared layout defaults across all themes (overridden per theme below).
+[colors]
+bar_bg = "default"               # set -g status-style bg=default
+window_bg = "default"
+window_current_bg = "default"
+session_bg = "default"
+session_prefix_bg = "default"
+
+# ---------------------------------------------------------------- per-theme UI colors
+[themes.nord.colors]
+accent = "#88c0d0"               # nord8
+muted = "#616e88"                # nord3+
+border = "#3b4252"               # nord1
+border_active = "#88c0d0"        # nord8
+popup_border = "#4c566a"         # nord3
+menu_bg = "#3b4252"              # nord1
+window_fg = "#616e88"
+window_current_fg = "#88c0d0"
+session_fg = "#eceff4"           # nord6
+session_prefix_fg = "#ebcb8b"    # nord13
+ask = "#ebcb8b"                  # nord13
+done = "#a3be8c"                 # nord14
+busy = "#b48ead"                 # nord15
+
+[themes.nord-light.colors]
+accent = "#5e81ac"
+muted = "#7b88a1"
+border = "#d8dee9"
+border_active = "#5e81ac"
+popup_border = "#b8c0d0"
+menu_bg = "#d8dee9"
+window_fg = "#7b88a1"
+window_current_fg = "#5e81ac"
+session_fg = "#2e3440"
+session_prefix_fg = "#c5a565"
+ask = "#c5a565"
+done = "#6d8c57"
+busy = "#9b6f93"
+
+[themes.dark-2026.colors]
+accent = "#3994bc"
+muted = "#8c8c8c"
+border = "#2a2b2c"
+border_active = "#3994bc"
+popup_border = "#4a4d50"
+menu_bg = "#26282b"
+window_fg = "#8c8c8c"
+window_current_fg = "#3994bc"
+session_fg = "#ffffff"
+session_prefix_fg = "#cd9731"
+ask = "#cd9731"
+done = "#7ee787"
+busy = "#d2a8ff"
+
+[themes.light-2026.colors]
+accent = "#0069cc"
+muted = "#606060"
+border = "#e0e2e5"
+border_active = "#0069cc"
+popup_border = "#b0b4b9"
+menu_bg = "#f0f1f2"
+window_fg = "#606060"
+window_current_fg = "#0069cc"
+session_fg = "#202020"
+session_prefix_fg = "#953800"
+ask = "#953800"
+done = "#116329"
+busy = "#8250df"
+
+[themes.mochalate.colors]
+accent = "#e8a050"
+muted = "#8a7560"
+border = "#3e3630"
+border_active = "#e8a050"
+popup_border = "#4e463e"
+menu_bg = "#2c261e"
+window_fg = "#8a7560"
+window_current_fg = "#e8a050"
+session_fg = "#f5ead8"
+session_prefix_fg = "#d8a050"
+ask = "#d8a050"
+done = "#90b070"
+busy = "#b890c0"
+
+[themes.catppuccin-mocha.colors]
+accent = "#89b4fa"
+muted = "#6c7086"
+border = "#313244"
+border_active = "#89b4fa"
+popup_border = "#45475a"
+menu_bg = "#313244"
+window_fg = "#6c7086"
+window_current_fg = "#89b4fa"
+session_fg = "#cdd6f4"
+session_prefix_fg = "#f9e2af"
+ask = "#f9e2af"
+done = "#a6e3a1"
+busy = "#cba6f7"
+
+[themes.catppuccin-latte.colors]
+accent = "#1e66f5"
+muted = "#8c8fa1"
+border = "#ccd0da"
+border_active = "#1e66f5"
+popup_border = "#bcc0cc"
+menu_bg = "#e6e9ef"
+window_fg = "#8c8fa1"
+window_current_fg = "#1e66f5"
+session_fg = "#4c4f69"
+session_prefix_fg = "#df8e1d"
+ask = "#df8e1d"
+done = "#40a02b"
+busy = "#8839ef"
+
+[themes.kanagawa-wave.colors]
+accent = "#7e9cd8"
+muted = "#727169"
+border = "#363646"
+border_active = "#7e9cd8"
+popup_border = "#54546d"
+menu_bg = "#2a2a37"
+window_fg = "#727169"
+window_current_fg = "#7e9cd8"
+session_fg = "#dcd7ba"
+session_prefix_fg = "#e6c384"
+ask = "#e6c384"
+done = "#98bb6c"
+busy = "#957fb8"
+
+[themes.kanagawa-dragon.colors]
+accent = "#8ba4b0"
+muted = "#737c73"
+border = "#282727"
+border_active = "#8ba4b0"
+popup_border = "#393836"
+menu_bg = "#282727"
+window_fg = "#737c73"
+window_current_fg = "#8ba4b0"
+session_fg = "#c5c9c5"
+session_prefix_fg = "#c4b28a"
+ask = "#c4b28a"
+done = "#87a987"
+busy = "#a292a3"
+
+[themes.kanagawa-lotus.colors]
+accent = "#4d699b"
+muted = "#8a8980"
+border = "#d5cea3"
+border_active = "#4d699b"
+popup_border = "#b5b08e"
+menu_bg = "#e7dba0"
+window_fg = "#8a8980"
+window_current_fg = "#4d699b"
+session_fg = "#43436c"
+session_prefix_fg = "#836f4a"
+ask = "#836f4a"
+done = "#6f894e"
+busy = "#624c83"
+
+[themes.gruvbox-dark.colors]
+accent = "#83a598"
+muted = "#928374"
+border = "#3c3836"
+border_active = "#83a598"
+popup_border = "#504945"
+menu_bg = "#3c3836"
+window_fg = "#928374"
+window_current_fg = "#83a598"
+session_fg = "#fbf1c7"
+session_prefix_fg = "#fabd2f"
+ask = "#fabd2f"
+done = "#b8bb26"
+busy = "#d3869b"
+
+[themes.gruvbox-light.colors]
+accent = "#076678"
+muted = "#7c6f64"
+border = "#d5c4a1"
+border_active = "#076678"
+popup_border = "#bdae93"
+menu_bg = "#ebdbb2"
+window_fg = "#7c6f64"
+window_current_fg = "#076678"
+session_fg = "#282828"
+session_prefix_fg = "#b57614"
+ask = "#b57614"
+done = "#79740e"
+busy = "#8f3f71"
+
+[themes.rose-pine.colors]
+accent = "#9ccfd8"
+muted = "#6e6a86"
+border = "#26233a"
+border_active = "#9ccfd8"
+popup_border = "#403d52"
+menu_bg = "#1f1d2e"
+window_fg = "#6e6a86"
+window_current_fg = "#9ccfd8"
+session_fg = "#e0def4"
+session_prefix_fg = "#f6c177"
+ask = "#f6c177"
+done = "#31748f"
+busy = "#c4a7e7"
+
+[themes.rose-pine-moon.colors]
+accent = "#9ccfd8"
+muted = "#6e6a86"
+border = "#393552"
+border_active = "#9ccfd8"
+popup_border = "#44415a"
+menu_bg = "#2a273f"
+window_fg = "#6e6a86"
+window_current_fg = "#9ccfd8"
+session_fg = "#e0def4"
+session_prefix_fg = "#f6c177"
+ask = "#f6c177"
+done = "#3e8fb0"
+busy = "#c4a7e7"
+
+[themes.rose-pine-dawn.colors]
+accent = "#56949f"
+muted = "#9893a5"
+border = "#dfdad9"
+border_active = "#56949f"
+popup_border = "#cecacd"
+menu_bg = "#f2e9e1"
+window_fg = "#9893a5"
+window_current_fg = "#56949f"
+session_fg = "#575279"
+session_prefix_fg = "#ea9d34"
+ask = "#ea9d34"
+done = "#286983"
+busy = "#907aa9"
+
+[themes.tokyonight.colors]
+accent = "#7aa2f7"
+muted = "#565f89"
+border = "#292e42"
+border_active = "#7aa2f7"
+popup_border = "#414868"
+menu_bg = "#24283b"
+window_fg = "#565f89"
+window_current_fg = "#7aa2f7"
+session_fg = "#c0caf5"
+session_prefix_fg = "#e0af68"
+ask = "#e0af68"
+done = "#9ece6a"
+busy = "#bb9af7"
+
+[themes.tokyonight-storm.colors]
+accent = "#7aa2f7"
+muted = "#565f89"
+border = "#3b4261"
+border_active = "#7aa2f7"
+popup_border = "#4e5575"
+menu_bg = "#292e42"
+window_fg = "#565f89"
+window_current_fg = "#7aa2f7"
+session_fg = "#c0caf5"
+session_prefix_fg = "#e0af68"
+ask = "#e0af68"
+done = "#9ece6a"
+busy = "#bb9af7"
+
+[themes.tokyonight-day.colors]
+accent = "#2e7de9"
+muted = "#6172b0"
+border = "#c4c8da"
+border_active = "#2e7de9"
+popup_border = "#a1a6c5"
+menu_bg = "#d0d5e3"
+window_fg = "#6172b0"
+window_current_fg = "#2e7de9"
+session_fg = "#3760bf"
+session_prefix_fg = "#8c6c3e"
+ask = "#8c6c3e"
+done = "#587539"
+busy = "#9854f1"
+
+[themes.thermic-dark.colors]
+accent = "#7aa2f7"
+muted = "#565f89"
+border = "#292e42"
+border_active = "#7aa2f7"
+popup_border = "#414868"
+menu_bg = "#24283b"
+window_fg = "#565f89"
+window_current_fg = "#7aa2f7"
+session_fg = "#c0caf5"
+session_prefix_fg = "#e0af68"
+ask = "#e0af68"
+done = "#9ece6a"
+busy = "#bb9af7"
+
+[themes.thermic-light.colors]
+accent = "#2e7de9"
+muted = "#6172b0"
+border = "#c4c8da"
+border_active = "#2e7de9"
+popup_border = "#a1a6c5"
+menu_bg = "#d0d5e3"
+window_fg = "#6172b0"
+window_current_fg = "#2e7de9"
+session_fg = "#3760bf"
+session_prefix_fg = "#8c6c3e"
+ask = "#8c6c3e"
+done = "#587539"
+busy = "#9854f1"
+
+# ---------------------------------------------------------------- persistence
+# tmux-resurrect + tmux-continuum (@continuum-restore on, capture-pane-contents on)
+[persistence]
+enabled = true
+interval = 30
+capture_contents = true
+capture_lines = 300
+restore_programs = ["vi", "vim", "nvim", "man", "less", "more", "tail", "top", "htop"]
+
+[agents]
+sounds = true
