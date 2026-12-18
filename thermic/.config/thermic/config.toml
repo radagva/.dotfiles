@@ -1,7 +1,7 @@
 # thermic — ported from tmux/.config/tmux/tmux.conf (+ code-2026 theme, Ghostty look).
 # Reload with <prefix> r. Show every shortcut with <prefix> ?.
 
-theme = "dark-2026"             # built-in Nord (or Ghostty Nord)
+theme = "mochalate"             # built-in Nord (or Ghostty Nord)
 base_index = 1             # set -g base-index 1
 option_as_alt = "right"    # ghostty: macos-option-as-alt = right
 scrollback = 10000
@@ -101,17 +101,22 @@ separator = " "
 [[status.right]]
 command = "date '+%b %d, %Y'"
 interval = 3
-fg = "#616e88"
+# fg = "#616e88"
 
 [[status.right]]
-command = "$HOME/.config/tmux/plugins/code-2026/tmux/scripts/ram_usage.sh"
+command = "echo 'radagva.dev'"
 interval = 3
-fg = "#b48ead"
+# fg = "#616e88"
 
-[[status.right]]
-command = "$HOME/.config/tmux/plugins/tmux-cpu/scripts/cpu_percentage.sh"
-interval = 3
-fg = "#88c0d0"
+# [[status.right]]
+# command = "$HOME/.config/tmux/plugins/code-2026/tmux/scripts/ram_usage.sh"
+# interval = 3
+# fg = "#b48ead"
+
+# [[status.right]]
+# command = "$HOME/.config/tmux/plugins/tmux-cpu/scripts/cpu_percentage.sh"
+# interval = 3
+# fg = "#88c0d0"
 
 # Shared layout defaults across all themes (overridden per theme below).
 [colors]
