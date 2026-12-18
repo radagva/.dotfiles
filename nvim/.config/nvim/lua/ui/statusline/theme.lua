@@ -27,6 +27,7 @@ local function specs()
 		lsp = { bg = p.surface_dim, fg = p.text_dim },
 		flutterapp = { bg = p.surface_dim, fg = p.text_dim },
 		flutterdevice = { bg = p.surface, fg = p.text },
+		filepath = { bg = p.surface_dim, fg = p.text },
 		lc = { bg = p.surface, fg = p.text },
 	}
 end
