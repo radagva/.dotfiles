@@ -91,22 +91,21 @@ position = "top"                 # set -g status-position top
 window_list = "left"             # set -g status-justify left
 show_session = true              # session name left of the windows (styled via [colors] session_*)
 show_prefix = false              # no separate C-a badge; the session badge already highlights
+show_font_size = false           # hide the "12pt" indicator in the status bar
 window_format = "{index} {name}"           # @code-2026-window-format "#I #W"
 window_current_format = "{index} {name}"   # @code-2026-window-current-format "#I #W"
 window_current_bold = true      # @code-2026-window-current-style "bg=default,fg=accent"
 window_name = "process"          # #W = current command (automatic-rename)
 separator = " "
 
-# @code-2026-status-right "cpu,ram,date_time" (drawn date, ram, cpu), status-interval 3
+[[status.right]]
+command = "echo '\uf16a  @radagva'"
+interval = 3
+
 [[status.right]]
 command = "date '+%b %d, %Y'"
 interval = 3
-# fg = "#616e88"
 
-[[status.right]]
-command = "echo 'radagva.dev'"
-interval = 3
-# fg = "#616e88"
 
 # [[status.right]]
 # command = "$HOME/.config/tmux/plugins/code-2026/tmux/scripts/ram_usage.sh"
