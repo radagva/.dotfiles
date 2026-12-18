@@ -44,7 +44,6 @@ require("nvim-treesitter").setup({
 		"tsx",
 		"http",
 		"sql",
-		-- config files
 		"json",
 		"yaml",
 		"toml",
@@ -83,22 +82,7 @@ require("blink.cmp").setup({
 				columns = {
 					{ "kind_icon", "label", gap = 1 },
 					{ "kind" },
-					-- { "item_idx" },
-					-- { "label", "label_description", gap = 2 },
-					-- { "kind_icon" },
-					-- { "kind" },
 				},
-				-- components = {
-				-- 	label_description = {
-				-- 		highlight = "PMenu",
-				-- 	},
-				-- 	item_idx = {
-				-- 		text = function(ctx)
-				-- 			return ctx.idx == 10 and "0" or ctx.idx >= 10 and " " or tostring(ctx.idx)
-				-- 		end,
-				-- 		highlight = "BlinkCmpItemIdx", -- optional, only if you want to change its color
-				-- 	},
-				-- },
 			},
 		},
 	},
@@ -116,17 +100,10 @@ require("blink.cmp").setup({
 			},
 		},
 	},
-	-- fuzzy = { implementation = "prefer_rust" },
 	fuzzy = { implementation = "lua" },
 })
 
-vim.filetype.add({
-	extension = {
-		["http"] = "http",
-	},
-})
-
-require("melos").setup()
+vim.filetype.add({ extension = { ["http"] = "http", } })
 
 require("flutter-tools").setup({
 	debugger = {
@@ -180,65 +157,6 @@ require("flutter-tools").setup({
 			map("n", "<leader>cfo", ":FlutterOutlineToggle<cr>", { desc = "Flutter outline toggle", silent = true })
 		end,
 	},
-})
-
-local grugfar = require("grug-far")
-
-grugfar.setup()
-
-vim.keymap.set("n", "<leader>gs", function()
-	grugfar.open({ prefills = { search = vim.fn.expand("<cword>") } })
-end, { desc = "Search and replace" })
-
--- tsexpandhover.setup()
-
--- kulala.setup({
--- 	global_keymaps = true,
--- 	global_keymaps_prefix = "<leader>R",
--- 	kulala_keymaps_prefix = "",
--- })
-
--- vim.keymap.set({ "n", "v" }, "<C-r>", function()
--- 	kulala.run()
--- end)
-
-require("colorizer").setup({
-	filetypes = { "*" },
-	options = {
-		parsers = {
-			tailwind = { enable = true, lsp = true },
-			hex = {
-				default = true, -- default value for unset format keys (see above)
-				rgb = true, -- #RGB (3-digit)
-				rgba = true, -- #RGBA (4-digit)
-				rrggbb = true, -- #RRGGBB (6-digit)
-				rrggbbaa = false, -- #RRGGBBAA (8-digit)
-				hash_aarrggbb = false, -- #AARRGGBB (QML-style, alpha first)
-				aarrggbb = true, -- 0xAARRGGBB
-				no_hash = false, -- hex without '#' at word boundaries
-			},
-		},
-		display = {
-			mode = "virtualtext", -- string or list: "background"|"foreground"|"underline"|"virtualtext"
-			virtualtext = {
-				char = "⏺", -- character used for virtualtext
-				position = "eol", -- "eol"|"before"|"after"
-				hl_mode = "foreground", -- "background"|"foreground"
-			},
-			priority = {
-				default = 150, -- extmark priority for normal highlights
-				lsp = 200, -- extmark priority for LSP/Tailwind highlights
-			},
-			disable_document_color = true, -- true (all LSPs) | false | { lsp_name = true, ... }
-		},
-	},
-})
-
-require("uv").setup({
-	picker_integration = true,
-	auto_activate_venv = true,
-	notify_activate_venv = true,
-	keymaps = false,
 })
 
 require("tsc").setup({

@@ -9,8 +9,6 @@ sign("DapBreakpoint", { text = " ", texthl = "DiagnosticSignInfo", linehl = "
 sign("DapBreakpointRejected", { text = " ", texthl = "DiagnosticSignError", linehl = "", numhl = "" })
 sign("DapStopped", { text = " ", texthl = "DiagnosticSignWarn", linehl = "Visual", numhl = "" })
 
-require("dap-python").setup("uv")
-
 dap.adapters.dart = {
 	type = "executable",
 	command = "flutter",
