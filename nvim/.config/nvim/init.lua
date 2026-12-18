@@ -1,6 +1,7 @@
 local github = require("config.utils").github
 
 vim.pack.add({
+  github("nvim-lua/plenary.nvim"),
 	github("stevearc/oil.nvim"), -- ui: directory navigation
 	github("folke/which-key.nvim"), -- ui: show keymaps tree
 	github("nvzone/showkeys"), -- ui: show keys pressed

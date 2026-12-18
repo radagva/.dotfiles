@@ -20,6 +20,9 @@ require("mochalate").setup({
 			StatusLine = { fg = colors.fg_dim },
 			BlinkCmpMenuBorder = { fg = colors.border_alt },
 			LspInlayHint = { fg = colors.fg_muted, bg = "none" },
+      GitSignsCurrentLineBlame = { fg = colors.fg_muted },
+      Type = { bold = true },
+      ["@type.builtin"] = {bold = true},
 		})
 	end,
 })

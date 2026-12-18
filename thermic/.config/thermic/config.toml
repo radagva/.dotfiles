@@ -9,7 +9,7 @@ scrollback = 10000
 [window]
 title = "{session} - {window}"   # set -g set-titles-string "#S - #W"
 padding = 0.0                      # ghostty: window-padding-x/y = 0 (+ balance)
-background_opacity = 0.95        # ghostty: background-opacity = 0.97
+background_opacity = 0.93        # ghostty: background-opacity = 0.97
 background_blur = 65             # ghostty: background-blur = 65
 titlebar = "transparent"         # ghostty default macos-titlebar-style: bg + blur shared with the title bar
 
