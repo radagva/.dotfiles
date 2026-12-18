@@ -1,9 +1,10 @@
 vim.o.termguicolors = true -- use terminal colors
 vim.o.showmode = false -- show mode in statusbar
 vim.wo.number = true -- show numbers aside
-vim.o.relativenumber = true -- show numbers relative to current line
+vim.o.relativenumber = false -- show numbers relative to current line
+vim.o.statuscolumn = [[%s%=%{v:lnum}  ]] -- status column format
+-- vim.o.statuscolumn = [[%s%=%@v:relnum@%{v:relnum == 0 ? v:lnum : v:relnum}  ]] -- status column format for relative number = true
 vim.o.signcolumn = "yes"
-vim.o.statuscolumn = [[%s%=%@v:relnum@%{v:relnum == 0 ? v:lnum : v:relnum}  ]] -- status column format
 vim.o.fillchars = "eob: " -- remove ~ from status column trailing empty space
 vim.o.clipboard = "unnamedplus" -- allow copy pasting from yanking and system clipboard
 vim.o.wrap = false
